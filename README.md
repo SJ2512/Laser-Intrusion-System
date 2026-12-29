@@ -1,194 +1,77 @@
-# Laser Intrusion Detection System (Triple-Sensor Security)
+# Laser Intrusion Alarm: Museum Model
 
-## Overview
+> Early learning build and solo course project, November 2025. The code is AI-generated.
 
-The **Laser Intrusion Detection System** is a compact multi-sensor security prototype designed to protect valuable objects from unauthorized access or movement.
+A model museum with an artifact that is guarded three ways. If someone crosses the laser beam or lifts the artifact, the buzzer sounds.
 
-The system uses a three-layer sensing architecture consisting of:
+![Complete setup](images/complete%20setup.jpeg)
 
-* Dual laser–LDR tripwire sensors
-* IR proximity sensor beneath the protected object
+**Video:** https://youtu.be/TsVnbvH-dkg
 
-If any sensor detects tampering, the system instantly triggers an audible alarm.
-The project demonstrates practical implementation of low-cost embedded security systems using redundant sensing for increased reliability.
+## How it works
 
-Developed as a third-semester embedded systems project, the design focuses on fail-safe detection and real-time response.
+| Sensor | Job | Alarms when |
+|---|---|---|
+| Laser and LDR on A1 | Tripwire | Something blocks the beam |
+| Laser and LDR on A0 | Lift detector | The artifact is lifted and the beam reaches the LDR |
+| IR sensor under the artifact | Second lift detector | The artifact is no longer there |
 
----
+In the second row the artifact itself blocks the laser. Lifting it lets the beam through.
 
-## Core Features
+- **Armed:** the blue LEDs are on and the OLED shows both LDR readings.
+- **Alarm:** the red LEDs flash along with six beeps, and the OLED shows which sensor tripped.
+- If the cause is still there afterwards, the alarm repeats.
 
-* Triple-sensor intrusion detection (2× laser tripwire + 1× IR sensor)
-* Instant alarm triggering on beam interruption or object movement
-* Adjustable sensitivity for varying lighting conditions
-* Low-cost and compact embedded security system
-* Designed for continuous monitoring of small valuable objects
+## Parts
 
----
+| Part | Qty |
+|---|---|
+| Arduino Nano | 1 |
+| LDR module, with the LDR replaced | 2 |
+| 650 nm laser module | 2 |
+| IR proximity sensor | 1 |
+| 0.96" I2C OLED display | 1 |
+| Active buzzer (5 V) | 1 |
+| LEDs, blue and red | 2 of each |
+| 3S LiPo battery (11.1 V) and buck converter to 5 V | 1 of each |
+| Current-limiting resistors, sunboard for the model | |
 
-## System Concept
+## Pin connections
 
-Two laser beams are aligned with LDR sensors to form invisible tripwires.
-As long as the laser continuously falls on the LDR, resistance remains stable.
+| Part | Nano pin |
+|---|---|
+| IR sensor | D3 |
+| LDR, lift detector | A0 |
+| LDR, tripwire | A1 |
+| Laser modules | D10, D11 |
+| Blue LEDs | D4, D5 |
+| Red LEDs | D6, D7 |
+| Sensor status outputs | D8, D9 |
+| Buzzer | D12 |
+| OLED (address 0x3C) | A4 (SDA), A5 (SCL) |
 
-If the beam is interrupted:
+## Running it
 
-* LDR resistance changes
-* Arduino detects threshold change
-* Alarm is triggered immediately
+1. Install the Adafruit GFX and Adafruit SSD1306 libraries in the Arduino IDE.
+2. Upload `src/Laser_Intrusion_System.ino` to the Nano.
+3. Open the Serial Monitor at 9600 baud, read both LDR values with the beams clear and blocked, and set `th1` and `th2` to match.
 
-To prevent bypassing:
-An **IR proximity sensor** is mounted beneath the protected object.
-If the object is lifted or moved:
+## What I did
 
-* IR sensor detects displacement
-* Alarm triggers even if laser beams remain intact
+- Built the model museum and wired and assembled the electronics.
+- Aligned the lasers on their sensors.
+- Replaced the LDRs on the cheap modules and tuned the thresholds in code.
 
-This creates a **fail-safe three-layer detection system**.
+## What I learned
 
----
+- Room light changes the readings, so the thresholds had to be tuned for the conditions.
+- Laser alignment on the sensor decides whether the system is reliable.
 
-# Hardware Architecture
+## Limitations
 
-## Control Unit
+- Thresholds are fixed in the code, so a change in room light can need retuning.
+- After an alarm starts, the sensors are not read for about 4 seconds.
+- If the OLED is not found at startup, the program stops and nothing is monitored.
+- The "OK" lines on the boot screen are only an animation. No sensor is tested.
 
-* Arduino Nano
-  Chosen for compact size and sufficient I/O for multi-sensor monitoring.
-
----
-
-## Sensors
-
-### Laser–LDR Tripwire Sensors (×2)
-
-* Laser modules aimed at LDRs
-* Continuous beam maintains steady resistance
-* Interruption causes sudden voltage change
-* Adjustable sensitivity via threshold tuning
-
-### IR Proximity Sensor
-
-* Mounted below protected object
-* Detects object removal or movement
-* Provides secondary intrusion detection layer
-
----
-
-## Output System
-
-* Active buzzer for instant alarm
-* Status LEDs for system indication
-* OLED display for basic system feedback
-
-Alarm triggers immediately when any sensor is activated.
-
----
-
-## Power & Electronics
-
-* LiPo battery powered
-* Buck converter for regulated 5V supply
-* 330Ω resistors for LED protection
-* Compact wiring for embedded installation
-* Optional cooling fan for enclosure ventilation
-
----
-
-# System Behaviour
-
-### Normal State
-
-* Laser beams continuously incident on LDRs
-* IR sensor monitoring object presence
-* System armed and monitoring
-
-### Intrusion Detection
-
-Alarm triggers instantly if:
-
-* Any laser beam is interrupted
-* Protected object is moved or lifted
-* Sensor threshold exceeded
-
-### Sensitivity Adjustment
-
-LDR threshold tuning allows adaptation to:
-
-* Ambient light conditions
-* Indoor lighting variation
-* Sensor placement distance
-
----
-
-# Build & Mechanical Design
-
-* Constructed using sunboard model platform
-* Designed as museum artifact protection prototype
-* Compact layout for tabletop demonstration
-* Clearly visible sensor alignment system
-
-Suitable for:
-
-* Museum artifacts
-* Trophies
-* Restricted objects
-* Lab equipment monitoring
-
----
-
-# Challenges Faced
-
-### Ambient Light Interference
-
-Strong ambient light affected LDR readings.
-Solved by:
-
-* Sensitivity calibration
-* Laser alignment optimization
-* Threshold tuning in code
-
-### Sensor Alignment
-
-Precise laser-to-LDR alignment required for reliable detection.
-Mechanical positioning adjustments improved stability.
-
----
-
-# Engineering Insights
-
-* Multi-sensor redundancy significantly improves reliability
-* LDR sensors are highly sensitive to ambient light changes
-* Proper alignment is critical for optical sensing systems
-* Simple embedded systems can achieve effective real-world security
-* Combining different sensor types prevents easy bypass
-
----
-
-# Limitations
-
-* Indoor use recommended (sunlight affects LDR stability)
-* Manual alignment required during setup
-* No wireless alert or logging (current version buzzer-only)
-* Prototype build using model materials
-
----
-
-# Future Improvements
-
-* GSM/WiFi alert system
-* Battery level monitoring
-* Enclosed hardware casing
-* Multi-zone intrusion detection
-* Mobile notification system
-* Relay-based external alarm integration
-
----
-
-# Applications
-
-* Museum artifact protection
-* Personal desk security
-* Restricted equipment monitoring
-* Demonstration of embedded security systems
-* Educational electronics project
-
+![Top view](images/top%20view.jpeg)
