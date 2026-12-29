@@ -38,6 +38,8 @@ In the second row the artifact itself blocks the laser. Lifting it lets the beam
 
 ## Pin connections
 
+Follow this table, which matches the code. The diagram in `schematics/` shows the general wiring, but its pin numbers differ.
+
 | Part | Nano pin |
 |---|---|
 | IR sensor | D3 |
@@ -58,6 +60,7 @@ In the second row the artifact itself blocks the laser. Lifting it lets the beam
 
 ## What I did
 
+- Came up with the placement of the lasers, LDRs and IR sensor, including the blocked-laser lift detector.
 - Built the model museum and wired and assembled the electronics.
 - Aligned the lasers on their sensors.
 - Replaced the LDRs on the cheap modules and tuned the thresholds in code.
