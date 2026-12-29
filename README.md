@@ -1,6 +1,6 @@
 # Laser Intrusion Alarm: Museum Model
 
-> Early learning build and solo course project, November 2025. The code is AI-generated.
+> Early learning build and solo course project, November 2025.
 
 A model museum with an artifact that is guarded three ways. If someone crosses the laser beam or lifts the artifact, the buzzer sounds.
 
